@@ -1,21 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Laravel Monitoring placeholder screenshot">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--card)"/>
-      <stop offset="0.55" stop-color="var(--background)"/>
-      <stop offset="1" stop-color="var(--accent-soft)"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <g stroke="var(--accent)" opacity="0.12" stroke-width="2">
-      <line x1="880" y1="675" x2="1200" y2="355"/>
-      <line x1="960" y1="675" x2="1200" y2="435"/>
-      <line x1="1040" y1="675" x2="1200" y2="515"/>
-      <line x1="1120" y1="675" x2="1200" y2="595"/>
-    </g>
-  <g>
-    <text x="96" y="356" font-size="88" font-weight="700" fill="var(--foreground)">Laravel Monitoring</text>
-    <text x="98" y="418" font-size="30" fill="var(--accent)">GITHUB.COM/SAEEDVAZIRY/LARAVEL-MONITORING</text>
-  </g>
-  <rect x="1.5" y="1.5" width="1197" height="672" fill="none" stroke="var(--border)" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+<path fill="#ff9cb8" d="M0 0h600v350H0z"/>
+<g stroke="#18171c" stroke-linejoin="round" stroke-linecap="round">
+<rect x="152" y="74" width="317" height="213" rx="18" fill="#18171c" stroke-width="7"/><rect x="140" y="60" width="317" height="213" rx="18" fill="#fffdf2" stroke-width="7"/><path d="M184 76v182" stroke="#ecb1c8" fill="none" stroke-width="3"/>
+<path d="M221 76v182" stroke="#ecb1c8" fill="none" stroke-width="3"/>
+<path d="M258 76v182" stroke="#ecb1c8" fill="none" stroke-width="3"/>
+<path d="M295 76v182" stroke="#ecb1c8" fill="none" stroke-width="3"/>
+<path d="M332 76v182" stroke="#ecb1c8" fill="none" stroke-width="3"/>
+<path d="M369 76v182" stroke="#ecb1c8" fill="none" stroke-width="3"/>
+<path d="M406 76v182" stroke="#ecb1c8" fill="none" stroke-width="3"/><path d="M113 184h107l32-59 46 107 52-135 29 87h103" stroke="#18171c" fill="none" stroke-width="15"/><circle cx="482" cy="184" r="11" fill="#ff9cb8" stroke-width="7"/>
+</g>
 </svg>

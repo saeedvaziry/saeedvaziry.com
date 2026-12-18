@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Card from "./Card.astro";
+import getPostsByGroupCondition from "@/utils/getPostsByGroupCondition";
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+const groups = getPostsByGroupCondition(Astro.props.posts, ({ data }) =>
+  (data.modDatetime ?? data.pubDatetime).getUTCFullYear()
+);
+---
+
+{
+  Object.entries(groups)
+    .reverse()
+    .map(([year, posts]) => (
+      <section>
+        <h2>{year}</h2>
+        <ul>
+          {posts.map(post => (
+            <Card {...post} />
+          ))}
+        </ul>
+      </section>
+    ))
+}
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 17% 1fr;
+    margin-top: 55px;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: clamp(31px, 3vw, 40px);
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    section {
+      display: block;
+      margin-top: 32px;
+    }
+    h2 {
+      border: 0;
+      padding: 0 0 15px;
+    }
+  }
+</style>

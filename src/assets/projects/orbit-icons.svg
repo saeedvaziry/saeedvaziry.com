@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+<path fill="#cefc78" d="M0 0h600v350H0z"/>
+<g stroke="#18171c" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-23 300 175)">
+<ellipse cx="300" cy="175" rx="211" ry="87" fill="none" stroke-width="8"/><circle cx="490" cy="212" r="26" fill="#18171c" stroke-width="7"/><circle cx="124" cy="129" r="19" fill="#fffdf2" stroke-width="7"/>
+</g><circle cx="300" cy="175" r="99" fill="#fffdf2" stroke-width="7"/><g transform="translate(300 175)">
+<g transform="rotate(0)">
+<rect x="-10.44" y="-72" width="20.88" height="144" rx="0" fill="#18171c" stroke-width="0"/>
+</g>
+<g transform="rotate(30)">
+<rect x="-10.44" y="-72" width="20.88" height="144" rx="0" fill="#18171c" stroke-width="0"/>
+</g>
+<g transform="rotate(60)">
+<rect x="-10.44" y="-72" width="20.88" height="144" rx="0" fill="#18171c" stroke-width="0"/>
+</g>
+<g transform="rotate(90)">
+<rect x="-10.44" y="-72" width="20.88" height="144" rx="0" fill="#18171c" stroke-width="0"/>
+</g>
+<g transform="rotate(120)">
+<rect x="-10.44" y="-72" width="20.88" height="144" rx="0" fill="#18171c" stroke-width="0"/>
+</g>
+<g transform="rotate(150)">
+<rect x="-10.44" y="-72" width="20.88" height="144" rx="0" fill="#18171c" stroke-width="0"/>
+</g>
+</g><g transform="translate(433 59)">
+<path d="M0 -25Q2 -2 25 0Q2 2 0 25Q-2 2 -25 0Q-2 -2 0 -25" stroke="#18171c" fill="#18171c" stroke-width="4"/>
+</g>
+</g>
+</svg>

@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Laravel Async placeholder screenshot">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--card)"/>
-      <stop offset="0.55" stop-color="var(--background)"/>
-      <stop offset="1" stop-color="var(--accent-soft)"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <path d="M 950 -80 C 1200 -40 1260 240 1060 330 C 900 405 760 260 800 120 C 830 10 850 -95 950 -80 Z" fill="var(--accent)" opacity="0.10"/>
-  <g>
-    <text x="96" y="356" font-size="104" font-weight="700" fill="var(--foreground)">Laravel Async</text>
-    <text x="98" y="418" font-size="30" fill="var(--accent)">GITHUB.COM/SAEEDVAZIRY/LARAVEL-ASYNC</text>
-  </g>
-  <rect x="1.5" y="1.5" width="1197" height="672" fill="none" stroke="var(--border)" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+<path fill="#ff8055" d="M0 0h600v350H0z"/>
+<g stroke="#18171c" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-12 300 175)">
+<g transform="translate(-50 0)">
+<rect x="190" y="71" width="249" height="42" rx="21" fill="#18171c" stroke-width="7"/><circle cx="411" cy="92" r="32" fill="#fffdf2" stroke-width="7"/><path d="M152 92h-51m15-19h-11" stroke="#18171c" fill="none" stroke-width="10"/><path d="M457 92h55l-19 -19m19 19-19 19" stroke="#18171c" fill="none" stroke-width="9"/>
+</g>
+<g transform="translate(-15 90)">
+<rect x="190" y="71" width="249" height="42" rx="21" fill="#18171c" stroke-width="7"/><circle cx="411" cy="92" r="32" fill="#fffdf2" stroke-width="7"/><path d="M152 92h-51m15-19h-11" stroke="#18171c" fill="none" stroke-width="10"/><path d="M457 92h55l-19 -19m19 19-19 19" stroke="#18171c" fill="none" stroke-width="9"/>
+</g>
+<g transform="translate(20 180)">
+<rect x="190" y="71" width="249" height="42" rx="21" fill="#18171c" stroke-width="7"/><circle cx="411" cy="92" r="32" fill="#fffdf2" stroke-width="7"/><path d="M152 92h-51m15-19h-11" stroke="#18171c" fill="none" stroke-width="10"/><path d="M457 92h55l-19 -19m19 19-19 19" stroke="#18171c" fill="none" stroke-width="9"/>
+</g>
+</g>
+</g>
 </svg>

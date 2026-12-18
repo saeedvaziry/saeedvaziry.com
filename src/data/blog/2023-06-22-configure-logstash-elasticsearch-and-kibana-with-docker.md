@@ -63,13 +63,13 @@ Simply go to `http://YOUR-SERVER-IP:5601` and log in via the Elastic credentials
 
 Go to the `integrations` from the side menu and find the `Custom UDP Logs`
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168689721/7c0ea718-7c44-4bef-9efe-fbccf17e99a8.png align="center")
+![Kibana Integrations search results for Custom UDP Logs](../../assets/writing/tutorials/kibana1.png)
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168699070/e752d581-621a-4c65-a39d-56d5ee3b7c0c.png align="center")
+![Add Custom UDP Logs on the integration details page](../../assets/writing/tutorials/kibana2.png)
 
 Add Custom UDP Logs and configure it as bellow
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168708289/32a15e4e-5a8e-448e-9fb6-afe28af06740.png align="center")
+![Custom UDP Logs settings with the listen port set to 8000](../../assets/writing/tutorials/kibana3.png)
 
 Then save the integration.
 
@@ -79,9 +79,9 @@ Keep in mind that Listen Port here is `8000` which is the one you specified in y
 
 Go to Index Patterns and create an index pattern
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168715784/2b93ba81-6107-4cf6-afb7-490d8de9e939.png align="center")
+![The Create index pattern action in Kibana](../../assets/writing/tutorials/kibana4.png)
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168721217/95076c1d-2f00-459e-89bd-097c2c5089a1.png align="center")
+![The logstash-* index pattern and timestamp field](../../assets/writing/tutorials/kibana5.png)
 
 Fill in the fields as the screenshot and Create it.
 
@@ -109,7 +109,7 @@ After you run the code, You should be able to see the log in the Kibana on the `
 
 Simply navigate to `Discovery` page of Kibana and select `logstash-*` pattern to view the logs you receive
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168730323/cdfa24b4-71e0-40b7-aa8c-2e9a5b47b5cf.png align="center")
+![Kibana Discover showing the test log with logstash-* selected](../../assets/writing/tutorials/kibana6.png)
 
 Cool stuff 😎
 

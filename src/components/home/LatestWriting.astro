@@ -2,22 +2,22 @@
 import { getCollection } from "astro:content";
 import Card from "@/components/Card.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import LinkButton from "@/components/LinkButton.astro";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-
-const posts = await getCollection("blog");
-const latestPosts = getSortedPosts(posts).slice(0, 3);
+const posts = getSortedPosts(await getCollection("blog")).slice(0, 4);
 ---
 
-<section id="writing" class="mx-auto max-w-6xl px-4 py-16">
-  <h2 class="font-display text-3xl sm:text-4xl">Latest writing</h2>
-  <ul class="mt-6">
-    {latestPosts.map(data => <Card variant="h3" {...data} />)}
-  </ul>
-  <div class="mt-8">
-    <LinkButton href="/posts">
-      All posts
-      <IconArrowRight class="inline-block" />
-    </LinkButton>
+<section id="writing" class="wrap">
+  <div class="section-head">
+    <h2>Recent writing</h2>
+    <a class="more" href="/posts/"
+      >All posts <IconArrowRight aria-hidden="true" /></a
+    >
   </div>
+  <ul>{posts.map(post => <Card {...post} />)}</ul>
 </section>
+<style>
+  section {
+    margin-block: var(--section-gap);
+    --post-size: clamp(22px, 2.1vw, 31px);
+  }
+</style>

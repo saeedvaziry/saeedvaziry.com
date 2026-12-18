@@ -3,6 +3,9 @@ author: Saeed Vaziry
 pubDatetime: 2026-12-17T22:00:00Z
 title: Trying Rune for Muxy's Desktop App
 slug: trying-rune-for-muxys-desktop-app
+cover:
+  art: muxy-rune
+  alt: A stopwatch between two windows displaying benchmark charts.
 featured: true
 draft: false
 tags:
@@ -18,7 +21,7 @@ In my [last post](/posts/rewriting-muxy-in-rust) I wrote that Muxy's Rust deskto
 
 ## TL;DR
 
-I rebuilt the whole desktop UI on Rune in a separate branch. The GPUI app is still there and nothing is merged. Rune needs half the code and is lighter on CPU and graphics memory, but typing on macOS is a few milliseconds slower. I haven't decided yet.
+I rebuilt the whole desktop UI on Rune in a separate branch, [`rune`](https://github.com/muxy-app/muxy/tree/rune). The GPUI app is still there and nothing is merged. Rune needs half the code and is lighter on CPU and graphics memory, but typing on macOS is a few milliseconds slower. I haven't decided yet.
 
 ## What is Rune?
 
@@ -46,17 +49,17 @@ This made the UI easy to test without a window. Most UI checks during the rewrit
 
 Same commit, release builds, measured in VMs:
 
-| | GPUI | Rune |
-|---|---:|---:|
-| Rust lines (app and UI kit) | 161,780 | 76,912 |
-| Rust lines with the GPUI fork | 246,138 | 76,912 |
-| Packages | 476 | 320 |
-| Launch to first frame (macOS) | 165 ms | 112 ms |
-| Graphics memory (macOS) | ~42 MB | ~24 MB |
-| Key to terminal p95 (macOS) | 13.7 ms | 17.2 ms |
-| Resident memory | | 9 to 13% higher |
-| Clean build | 85 s | 135 s |
-| End-to-end tests passing (macOS) | 98 of 104 | 99 of 104 |
+| Metric                           |      GPUI |            Rune |
+| -------------------------------- | --------: | --------------: |
+| Rust lines (app and UI kit)      |   161,780 |          76,912 |
+| Rust lines with the GPUI fork    |   246,138 |          76,912 |
+| Packages                         |       476 |             320 |
+| Launch to first frame (macOS)    |    165 ms |          112 ms |
+| Graphics memory (macOS)          |    ~42 MB |          ~24 MB |
+| Key to terminal p95 (macOS)      |   13.7 ms |         17.2 ms |
+| Resident memory                  |           | 9 to 13% higher |
+| Clean build                      |      85 s |           135 s |
+| End-to-end tests passing (macOS) | 98 of 104 |       99 of 104 |
 
 Rune uses less CPU in almost every case I measured. But typing on macOS is a few milliseconds slower, and for a terminal that matters. The delay happens before the key event even reaches the app, so it's something to fix inside Rune.
 

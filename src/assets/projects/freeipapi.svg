@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+<path fill="#72bafa" d="M0 0h600v350H0z"/>
+<g transform="translate(300 176) rotate(-18)" fill="none" stroke="#172448" stroke-width="3.1">
+<circle r="135" fill="#aadcf8"/>
+<ellipse rx="135" ry="135"/>
+<ellipse rx="130.39998654902422" ry="135"/>
+<ellipse rx="116.91342951089922" ry="135"/>
+<ellipse rx="95.45941546018392" ry="135"/>
+<ellipse rx="67.50000000000001" ry="135"/>
+<ellipse rx="34.9405710888403" ry="135"/>
+<ellipse cy="-110" rx="78.26237921249263" ry="5.75"/>
+<ellipse cy="-88" rx="102.37675517420935" ry="8"/>
+<ellipse cy="-66" rx="117.76671855834313" ry="9.75"/>
+<ellipse cy="-44" rx="127.62836675285006" ry="11"/>
+<ellipse cy="-22" rx="133.19534526401438" ry="11.75"/>
+<ellipse cy="0" rx="135" ry="12"/>
+<ellipse cy="22" rx="133.19534526401438" ry="11.75"/>
+<ellipse cy="44" rx="127.62836675285006" ry="11"/>
+<ellipse cy="66" rx="117.76671855834313" ry="9.75"/>
+<ellipse cy="88" rx="102.37675517420935" ry="8"/>
+<ellipse cy="110" rx="78.26237921249263" ry="5.75"/>
+<ellipse rx="228" ry="48" stroke-dasharray="3 9"/>
+<path d="M-218-15A228 48 0 1 0 217-15" stroke-width="6"/>
+<circle cx="165" cy="32" r="12" fill="#181720"/>
+</g>
+</svg>

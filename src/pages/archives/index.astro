@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import getSortedPosts from "@/utils/getSortedPosts";
 import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -13,7 +14,7 @@ if (!SITE.showArchives) {
   return Astro.redirect("/404");
 }
 
-const posts = await getCollection("blog", ({ data }) => !data.draft);
+const posts = getSortedPosts(await getCollection("blog"));
 
 const months = [
   "January",
@@ -33,7 +34,7 @@ const months = [
 
 <Layout title={`Archives | ${SITE.title}`}>
   <Header />
-  <Main pageTitle="Archives" pageDesc="All the articles I've archived.">
+  <Main pageTitle="Archive">
     {
       Object.entries(
         getPostsByGroupCondition(posts, post =>
@@ -43,7 +44,9 @@ const months = [
         .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
         .map(([year, yearGroup]) => (
           <div>
-            <span class="font-display text-2xl font-bold">{year}</span>
+            <h2 class="mt-16 mb-6 inline-block text-4xl font-semibold text-accent">
+              {year}
+            </h2>
             <sup class="text-sm">{yearGroup.length}</sup>
             {Object.entries(
               getPostsByGroupCondition(
@@ -53,14 +56,14 @@ const months = [
             )
               .sort(([monthA], [monthB]) => Number(monthB) - Number(monthA))
               .map(([month, monthGroup]) => (
-                <div class="flex flex-col sm:flex-row">
+                <div class="my-7 flex flex-col sm:flex-row">
                   <div class="mt-6 min-w-36 text-lg sm:my-6">
                     <span class="font-display font-bold">
                       {months[Number(month) - 1]}
                     </span>
                     <sup class="text-xs">{monthGroup.length}</sup>
                   </div>
-                  <ul>
+                  <ul class="flex-1">
                     {monthGroup
                       .sort(
                         (a, b) =>

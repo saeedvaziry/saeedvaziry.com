@@ -1,177 +1,246 @@
 ---
-import Hr from "./Hr.astro";
-import IconX from "@/assets/icons/IconX.svg";
-import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
-import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
-import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
-import LinkButton from "./LinkButton.astro";
-import { SITE } from "@/config";
+import IconMoon from "@/assets/icons/IconMoon.svg";
+import IconSun from "@/assets/icons/IconSunHigh.svg";
+import IconUpRight from "@/assets/icons/IconUpRight.svg";
+import IconX from "@/assets/icons/IconX.svg";
+import QuickSearch from "./QuickSearch.astro";
 import { CONTACT_LINK } from "@/constants";
+import { SITE } from "@/config";
 
-const { pathname } = Astro.url;
-
-// Remove trailing slash from current pathname if exists
-const currentPath =
-  pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
-
-const isActive = (path: string) => {
-  const currentPathArray = currentPath.split("/").filter(p => p.trim());
-  const pathArray = path.split("/").filter(p => p.trim());
-
-  return currentPath === path || currentPathArray[0] === pathArray[0];
-};
-
-export interface Props {
-  wide?: boolean;
-}
-
-// All pages share the landing width so navigation never reflows the chrome.
-const { wide = true } = Astro.props;
+const section = Astro.url.pathname.split("/")[1];
+const links = [
+  { label: "Work", href: "/projects/", active: section === "projects" },
+  {
+    label: "Writing",
+    href: "/posts/",
+    active: ["posts", "tags", "archives"].includes(section),
+  },
+  { label: "About", href: "/about/", active: section === "about" },
+];
 ---
 
-<header>
-  <a
-    id="skip-to-content"
-    href="#main-content"
-    class="absolute -top-full left-16 z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4"
-  >
-    Skip to content
-  </a>
-  <div
-    id="nav-container"
-    class:list={[
-      "mx-auto flex flex-col items-center justify-between sm:flex-row",
-      wide ? "max-w-6xl" : "max-w-3xl",
-    ]}
-  >
-    <div
-      id="top-nav-wrap"
-      class="relative flex w-full items-baseline justify-between bg-background p-4 sm:items-center sm:py-6"
-    >
+<header class="blue-panel" id="top">
+  <a href="#main-content" class="skip">Skip to content</a>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Saeed Vaziry home">sv.</a>
+    <nav aria-label="Main" id="main-nav">
+      {
+        links.map(({ label, href, active }) => (
+          <a href={href} aria-current={active ? "page" : undefined}>
+            {label}
+          </a>
+        ))
+      }
+      <a class="mobile-mail" href={CONTACT_LINK}
+        >Email me <IconUpRight width="17" height="17" aria-hidden="true" /></a
+      >
+    </nav>
+    <div class="tools">
       <a
-        href="/"
-        class="absolute flex items-center gap-2.5 py-1 whitespace-nowrap sm:static"
+        href="/search/"
+        id="search-btn"
+        aria-label="Search projects and writing"
+        aria-haspopup="dialog"
+        title="Search (⌘ K)"><IconSearch aria-hidden="true" /></a
       >
-        <img
-          src="/avatar.jpg"
-          alt=""
-          width="32"
-          height="32"
-          loading="lazy"
-          class="size-8 object-cover shadow-md"
-        />
-        <span class="text-2xl leading-7 font-semibold">{SITE.title}</span>
-      </a>
-      <nav
-        id="nav-menu"
-        class="flex w-full flex-col items-center sm:ml-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"
+      {
+        SITE.lightAndDarkMode && (
+          <button
+            id="theme-btn"
+            aria-label="Switch color theme"
+            title="Switch color theme"
+          >
+            <>
+              <IconMoon class="dark:hidden" aria-hidden="true" />
+              <IconSun class="hidden dark:block" aria-hidden="true" />
+            </>
+          </button>
+        )
+      }
+      <a class="mail" href={CONTACT_LINK}
+        >Email me <IconUpRight width="17" height="17" aria-hidden="true" /></a
       >
-        <button
-          id="menu-btn"
-          class="focus-outline self-end p-2 sm:hidden"
-          aria-label="Open Menu"
-          aria-expanded="false"
-          aria-controls="menu-items"
+      <button
+        id="menu-btn"
+        aria-controls="main-nav"
+        aria-expanded="false"
+        aria-label="Navigation menu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="menu-icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"><path d="M2 8h20M2 16h20"></path></svg
         >
-          <IconX id="close-icon" class="hidden" />
-          <IconMenuDeep id="menu-icon" />
-        </button>
-        <ul
-          id="menu-items"
-          class:list={[
-            "mt-4 grid w-44 grid-cols-2 place-content-center gap-2",
-            "[&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:hover:text-accent sm:[&>li>a]:px-2 sm:[&>li>a]:py-1",
-            "hidden",
-            "sm:mt-0 sm:ml-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0",
-          ]}
-        >
-          <li class="col-span-2">
-            <a href="/posts" class:list={{ "active-nav": isActive("/posts") }}>
-              Blog
-            </a>
-          </li>
-          <li class="col-span-2">
-            <a
-              href="/#projects"
-              class:list={{ "active-nav": isActive("/#projects") }}
-            >
-              Projects
-            </a>
-          </li>
-          <li class="col-span-2">
-            <a href="/about" class:list={{ "active-nav": isActive("/about") }}>
-              About
-            </a>
-          </li>
-          <li class="col-span-2">
-            <a
-              href={CONTACT_LINK}
-              class="bg-accent px-4 py-3 text-center font-medium text-accent-foreground hover:text-accent-foreground! hover:opacity-90 sm:px-4 sm:py-1"
-            >
-              Get in touch
-            </a>
-          </li>
-          <li class="col-span-1 flex items-center justify-center">
-            <LinkButton
-              href="/search"
-              class:list={[
-                "focus-outline flex p-3 sm:p-1",
-                { "[&>svg]:stroke-accent": isActive("/search") },
-              ]}
-              ariaLabel="search"
-              title="Search"
-            >
-              <IconSearch />
-              <span class="sr-only">Search</span>
-            </LinkButton>
-          </li>
-          {
-            SITE.lightAndDarkMode && (
-              <li class="col-span-1 flex items-center justify-center">
-                <button
-                  id="theme-btn"
-                  class="focus-outline relative size-12 p-4 sm:size-8 hover:[&>svg]:stroke-accent"
-                  title="Toggles light & dark"
-                  aria-label="auto"
-                  aria-live="polite"
-                >
-                  <IconMoon class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                  <IconSunHigh class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-                </button>
-              </li>
-            )
-          }
-        </ul>
-      </nav>
+        <IconX class="close-icon" aria-hidden="true" />
+      </button>
     </div>
   </div>
-  <Hr wide={wide} />
 </header>
-
+<QuickSearch />
 <script>
-  function toggleNav() {
-    const menuBtn = document.querySelector("#menu-btn");
-    const menuItems = document.querySelector("#menu-items");
-    const menuIcon = document.querySelector("#menu-icon");
-    const closeIcon = document.querySelector("#close-icon");
-
-    if (!menuBtn || !menuItems || !menuIcon || !closeIcon) return;
-
-    menuBtn.addEventListener("click", () => {
-      const openMenu = menuBtn.getAttribute("aria-expanded") === "true";
-
-      menuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
-      menuBtn.setAttribute("aria-label", openMenu ? "Open Menu" : "Close Menu");
-
-      menuItems.classList.toggle("hidden");
-      menuIcon.classList.toggle("hidden");
-      closeIcon.classList.toggle("hidden");
-    });
-  }
-
-  toggleNav();
-
-  // Runs on view transitions navigation
-  document.addEventListener("astro:after-swap", toggleNav);
+  document.addEventListener("click", event => {
+    const button = document.querySelector("#menu-btn");
+    if (!button || !(event.target instanceof Element)) return;
+    const open =
+      button.contains(event.target) &&
+      button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    document.querySelector("#main-nav")?.classList.toggle("open", open);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const button = document.querySelector<HTMLButtonElement>(
+      '#menu-btn[aria-expanded="true"]'
+    );
+    button?.click();
+    button?.focus();
+  });
 </script>
+<style>
+  header {
+    position: relative;
+    z-index: 4;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    height: 92px;
+    align-items: center;
+    border-bottom: 1px solid #ffffff54;
+  }
+  .brand {
+    width: max-content;
+    font-size: 46px;
+    font-weight: 840;
+    letter-spacing: -0.11em;
+    line-height: 1;
+    transform: translate(-0.045em, -0.07em);
+  }
+  nav,
+  .tools,
+  .mail {
+    display: flex;
+    align-items: center;
+  }
+  nav {
+    gap: 38px;
+  }
+  nav a,
+  .mail {
+    font-weight: 550;
+    letter-spacing: -0.03em;
+    padding-block: 10px;
+  }
+  nav a[aria-current],
+  a:hover,
+  button:hover {
+    color: var(--hover);
+  }
+  .tools {
+    justify-self: end;
+    gap: 6px;
+  }
+  .tools button,
+  #search-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 40px;
+  }
+  .tools :is(button, a:not(.mail)) svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.75;
+  }
+  .mail {
+    gap: 10px;
+    margin-left: 19px;
+  }
+  .tools #menu-btn,
+  .mobile-mail {
+    display: none;
+  }
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    transform: translateY(-200%);
+    color: var(--foreground);
+    background: var(--background);
+    padding: 10px;
+    z-index: 10;
+  }
+  .skip:focus {
+    transform: none;
+  }
+  @media (max-width: 1020px) {
+    nav {
+      gap: 22px;
+    }
+    nav a,
+    .mail {
+      font-size: 14px;
+    }
+    .tools {
+      gap: 0;
+    }
+    .mail {
+      margin-left: 8px;
+      gap: 5px;
+    }
+  }
+  @media (max-width: 720px) {
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .brand {
+      font-size: 40px;
+    }
+    .mail,
+    nav {
+      display: none;
+    }
+    .tools #menu-btn {
+      display: grid;
+    }
+    [aria-expanded="false"] .close-icon,
+    [aria-expanded="true"] .menu-icon {
+      display: none;
+    }
+    nav.open {
+      position: absolute;
+      display: flex;
+      inset: calc(100% - 1px) var(--gutter) auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--background);
+      color: var(--foreground);
+      padding: 6px 20px;
+      box-shadow: 0 12px 30px #0002;
+      border: 1px solid var(--border);
+    }
+    nav a {
+      padding: 14px 0;
+      font-size: 17px;
+    }
+    nav a[aria-current],
+    nav a:hover {
+      color: var(--accent);
+    }
+    nav a + a {
+      border-top: 1px solid var(--border);
+    }
+    .mobile-mail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+</style>

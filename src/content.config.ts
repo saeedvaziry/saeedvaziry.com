@@ -15,6 +15,12 @@ const blog = defineCollection({
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
+      cover: z
+        .object({
+          art: z.string().regex(/^[a-z0-9-]+$/),
+          alt: z.string().min(1),
+        })
+        .optional(),
       ogImage: image().or(z.string()).optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),

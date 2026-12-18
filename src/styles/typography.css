@@ -1,70 +1,287 @@
 @plugin '@tailwindcss/typography';
 
-@layer base {
-  .prose {
-    @apply prose-headings:!mb-3 prose-headings:!text-foreground prose-h3:italic prose-p:!text-foreground prose-a:!text-foreground prose-a:!decoration-dashed prose-a:underline-offset-8 hover:prose-a:text-accent prose-blockquote:!border-l-accent/50 prose-blockquote:opacity-80 prose-figcaption:!text-foreground prose-figcaption:opacity-70 prose-strong:!text-foreground prose-code:bg-muted/75 prose-code:p-1 prose-code:!text-foreground prose-code:before:!content-none prose-code:after:!content-none prose-ol:!text-foreground prose-ul:overflow-x-clip prose-ul:!text-foreground prose-li:marker:!text-accent prose-table:text-foreground prose-th:border prose-th:border-border prose-td:border prose-td:border-border prose-img:mx-auto prose-img:!my-2 prose-img:border-2 prose-img:border-border prose-hr:!border-border;
-  }
-  .prose h1,
-  .prose h2,
-  .prose h3,
-  .prose h4,
-  .prose h5,
-  .prose h6 {
-    font-family: var(--font-display, Georgia, serif);
-  }
-  .prose a {
-    @apply break-words hover:!text-accent;
-  }
-  .prose thead th:first-child,
-  tbody td:first-child,
-  tfoot td:first-child {
-    padding-inline-start: 0.5714286em !important;
-  }
-  .prose h2#table-of-contents {
-    @apply mb-2;
-  }
-  .prose details {
-    @apply inline-block cursor-pointer text-foreground select-none;
-  }
-  .prose summary {
-    @apply focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent focus-visible:outline-dashed;
-  }
-  .prose h2#table-of-contents + p {
-    @apply hidden;
-  }
+.prose {
+  --tw-prose-body: var(--secondary);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--accent);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-links: var(--accent);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--quiet);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--card);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  max-width: none;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.013em;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 650;
+  line-height: 1.17;
+  letter-spacing: -0.044em;
+  margin-block: 1.6em 0.6em;
+  text-wrap: pretty;
+}
+.prose :is(h1, h2) {
+  font-size: clamp(28px, 3.1vw, 40px);
+}
+.prose h3 {
+  font-size: 1.42em;
+}
+.prose h4 {
+  font-size: 1.17em;
+}
+.prose :is(h1, h2, h3, h4) + * {
+  margin-top: 0;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > p:first-child {
+  color: var(--foreground);
+}
+.prose .heading-link {
+  display: inline-block;
+  margin-inline-start: 0.3em;
+  opacity: 0;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.78em;
+}
+.prose :is(h2, h3, h4, h5, h6):hover .heading-link,
+.prose .heading-link:focus {
+  opacity: 1;
+}
+.prose :where(a:not(.heading-link)) {
+  font-weight: 500;
+  text-underline-offset: 0.17em;
+  text-decoration-thickness: 1px;
+}
+.prose a:hover {
+  color: var(--foreground);
+}
+.prose :where(p, ol, ul):not(.not-prose *) {
+  margin-block: 1.05em;
+}
+.prose li {
+  margin-block: 0.35em;
+}
+.prose li > :where(ol, ul, p) {
+  margin-block: 0.4em;
+}
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.prose input[type="checkbox"] {
+  margin-right: 0.4em;
+  accent-color: var(--accent);
+}
+.prose blockquote {
+  border-inline-start-width: 3px;
+  padding-inline-start: 1.2em;
+  font-style: normal;
+  font-weight: 470;
+}
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+.prose summary {
+  font-weight: 560;
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.7em auto;
+  border: 1px solid var(--border);
+}
+.prose :not(pre) > code {
+  background: var(--muted);
+  padding: 0.12em 0.32em;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 490;
+  letter-spacing: -0.025em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose code::before,
+.prose code::after {
+  content: none;
+}
 
-  /* ===== Code Blocks & Syntax Highlighting ===== */
-  pre:has(code) {
-    @apply border border-border;
-    background-color: var(--muted) !important;
-  }
+/* Keep the Markdown column alignment. Only the table scrolls if it's too wide. */
+.table-wrap,
+.code-block {
+  border: 1px solid var(--border);
+  margin: 1.5em 0;
+  background: var(--card);
+  max-width: 100%;
+}
+.table-wrap,
+.diagram,
+.prose pre {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--quiet) transparent;
+  scrollbar-width: thin;
+}
+.prose table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.prose :is(th, td) {
+  padding: 0.86em 1.22em;
+  vertical-align: middle;
+}
+.prose :is(th, td):not([align]) {
+  text-align: left;
+}
+.prose [align="right"] {
+  text-align: right;
+}
+.prose [align="center"] {
+  text-align: center;
+}
+.prose thead {
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+}
+.prose thead th {
+  color: var(--foreground);
+  font-weight: 640;
+}
+.prose tbody :is(td, th):first-child {
+  font-weight: 510;
+  color: var(--foreground);
+}
+.prose tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--background) 48%, transparent);
+}
+.prose tbody tr:hover {
+  background: var(--accent-soft);
+}
+.prose tbody td:empty::after {
+  content: "—";
+  color: var(--quiet);
+}
 
-  .prose code,
-  .prose blockquote {
-    @apply break-words;
-  }
+/* Give each fence a dedicated toolbar outside the scrolling surface. */
+.code-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  padding: 0 1.4em;
+  min-height: 44px;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--quiet);
+  letter-spacing: -0.015em;
+  font-size: 14px;
+  font-weight: 520;
+}
+.code-bar span {
+  margin-inline-end: auto;
+  font: 520 12px/1.5 var(--font-mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.code-bar button {
+  min-height: 42px;
+}
+.code-bar button:hover,
+.code-bar button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.code-bar button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prose pre {
+  margin: 0;
+  padding: 1.25em 1.4em;
+  background: #fff;
+  border-radius: 0;
+  font: 15px/1.75 var(--font-mono);
+  tab-size: 4;
+  white-space: pre;
+  overflow-wrap: normal;
+  letter-spacing: 0;
+}
+.prose pre > code {
+  display: block;
+  font: inherit;
+  white-space: inherit;
+  padding: 0;
+  background: transparent;
+}
+.prose pre.wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .prose pre {
+  background-color: #1d1d1d !important;
+  color: var(--shiki-dark, var(--foreground)) !important;
+}
+html[data-theme="dark"] .prose pre span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+.diagram {
+  padding: clamp(18px, 3vw, 34px);
+  background: #fff;
+  letter-spacing: normal;
+  line-height: 1.4;
+  overflow-wrap: normal;
+}
+html[data-theme="dark"] .diagram {
+  background: #1c1c1c;
+}
+.diagram .edgeLabel rect.background {
+  opacity: 1 !important;
+}
+.diagram svg {
+  display: block;
+  margin-inline: auto;
+  height: auto;
+}
 
-  .prose table code {
-    /* add line breaks whenever necessary for codes under table */
-    @apply break-all sm:break-normal;
+@media (max-width: 720px) {
+  .diagram {
+    padding: 18px 8px;
   }
-
-  pre > code {
-    white-space: pre;
+  .prose :is(th, td) {
+    padding: 0.77em 0.6em;
   }
-
-  /* Apply Dark Theme (if multi-theme specified) */
-  html[data-theme="dark"] pre:has(code),
-  html[data-theme="dark"] pre:has(code) span {
-    color: var(--shiki-dark) !important;
-    font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important;
+  .prose pre {
+    padding: 1.1em;
+    font-size: 13px;
   }
-  html[data-theme="dark"] pre:has(code) {
-    background-color: var(--muted) !important;
+  .code-bar {
+    padding-inline: 1.1em;
+    gap: 0.85em;
+    font-size: 13px;
   }
-  html[data-theme="dark"] pre:has(code) span {
-    background-color: transparent !important;
+  .code-bar span {
+    font-size: 11px;
   }
 }

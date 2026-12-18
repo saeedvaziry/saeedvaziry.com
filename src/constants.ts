@@ -13,9 +13,9 @@ export const CONTACT_LINK = "mailto:me@saeedvaziry.com";
 
 export const SOCIALS = [
   {
-    name: "Github",
+    name: "GitHub",
     href: "https://github.com/saeedvaziry",
-    linkTitle: ` ${SITE.title} on Github`,
+    linkTitle: ` ${SITE.title} on GitHub`,
     icon: IconGitHub,
   },
   {

@@ -2,30 +2,76 @@
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Layout from "./Layout.astro";
+import Socials from "@/components/Socials.astro";
+import Services from "@/components/home/Services.astro";
+import { Image } from "astro:assets";
+import portrait from "@/assets/offset.png";
 import { SITE } from "@/config";
-
-export interface Props {
-  frontmatter: {
-    title: string;
-    description?: string;
-  };
+interface Props {
+  frontmatter: { title: string };
 }
-
 const { frontmatter } = Astro.props;
 ---
 
 <Layout title={`${frontmatter.title} | ${SITE.title}`}>
   <Header />
-  <main id="main-content" class="mx-auto w-full max-w-6xl px-4 pt-8">
-    <section
-      id="about"
-      class="prose prose-lg mb-28 max-w-6xl prose-img:border-0"
-    >
-      <h1 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-        {frontmatter.title}
-      </h1>
-      <slot />
+  <main id="main-content" class="wrap page-section">
+    <section class="bio">
+      <div>
+        <h1 class="page-title">{frontmatter.title}</h1><div class="copy">
+          <slot />
+        </div><Socials />
+      </div>
+      <Image src={portrait} width={920} format="webp" alt="Saeed Vaziry" />
     </section>
+    <Services />
   </main>
   <Footer />
 </Layout>
+<style>
+  .bio {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10%;
+    align-items: center;
+  }
+  .bio img {
+    background: var(--blue);
+    width: 100%;
+    height: auto;
+  }
+  .page-title {
+    font-size: clamp(52px, 7vw, 100px);
+  }
+  .copy {
+    margin: 22px 0 24px;
+    line-height: 1.65;
+    max-width: 60ch;
+    color: var(--secondary);
+    font-size: clamp(17px, 1.4vw, 20px);
+  }
+  .copy :global(p + p) {
+    margin-top: 16px;
+  }
+  .copy :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  @media (max-width: 850px) {
+    .bio {
+      gap: 6%;
+    }
+  }
+  @media (max-width: 720px) {
+    .bio {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .bio img {
+      width: 160px;
+    }
+  }
+</style>

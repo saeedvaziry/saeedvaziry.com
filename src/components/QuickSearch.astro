@@ -1,0 +1,201 @@
+---
+import { getCollection } from "astro:content";
+import { PROJECTS } from "@/data/projects";
+import { getPath } from "@/utils/getPath";
+import getSortedPosts from "@/utils/getSortedPosts";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconX from "@/assets/icons/IconX.svg";
+import IconUpRight from "@/assets/icons/IconUpRight.svg";
+const posts = getSortedPosts(await getCollection("blog"));
+---
+
+<dialog aria-label="Search projects and writing" id="quick-search">
+  <form action="/search/">
+    <IconSearch aria-hidden="true" />
+    <input
+      type="search"
+      name="q"
+      placeholder="Search projects and writing"
+      aria-label="Search projects and writing"
+      autocomplete="off"
+    />
+    <button type="button" aria-label="Close search"
+      ><IconX aria-hidden="true" /></button
+    >
+  </form>
+  <div class="results">
+    <section>
+      <h2>Projects</h2>
+      {
+        PROJECTS.map(p => (
+          <a
+            href={p.url}
+            data-terms={p.tagline}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {p.name}
+            <IconUpRight width="17" height="17" aria-hidden="true" />
+          </a>
+        ))
+      }
+    </section>
+    <section>
+      <h2>Writing</h2>
+      {
+        posts.map(post => (
+          <a
+            href={getPath(post.id, post.filePath)}
+            data-terms={post.data.tags.join(" ")}
+          >
+            {post.data.title}
+          </a>
+        ))
+      }
+    </section>
+    <p role="status" hidden>No matching projects or titles.</p>
+  </div>
+  <a class="full" href="/search/"
+    >Search full articles <IconUpRight
+      width="17"
+      height="17"
+      aria-hidden="true"
+    /></a
+  >
+</dialog>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const dialog = document.querySelector<HTMLDialogElement>("#quick-search")!;
+    const input = dialog.querySelector("input")!;
+    const results = dialog.querySelector<HTMLElement>(".results")!;
+    const full = dialog.querySelector<HTMLAnchorElement>(".full")!;
+    const filter = () => {
+      const query = input.value.toLowerCase().trim();
+      for (const section of results.querySelectorAll("section")) {
+        let count = 0;
+        for (const row of section.querySelectorAll("a")) {
+          row.hidden = query
+            ? ![row.textContent, row.dataset.terms]
+                .join(" ")
+                .toLowerCase()
+                .includes(query)
+            : count >= 4;
+          if (!row.hidden) count++;
+        }
+        section.hidden = count === 0;
+      }
+      results.querySelector("p")!.hidden = !!results.querySelector(
+        "section:not([hidden])"
+      );
+      full.href = "/search/?q=" + encodeURIComponent(query);
+      results.scrollTop = 0;
+    };
+    document.querySelector("#search-btn")?.addEventListener("click", event => {
+      event.preventDefault();
+      input.value = "";
+      filter();
+      dialog.showModal();
+      input.focus();
+    });
+    input.addEventListener("input", filter);
+    dialog
+      .querySelector("button")
+      ?.addEventListener("click", () => dialog.close());
+    dialog.querySelector("form")?.addEventListener("submit", event => {
+      const first = results.querySelector<HTMLAnchorElement>("a:not([hidden])");
+      if (input.value.trim() && first) {
+        event.preventDefault();
+        first.click();
+      }
+    });
+    dialog.addEventListener("click", event => {
+      if (
+        event.target === dialog ||
+        (event.target instanceof Element && event.target.closest("a"))
+      )
+        dialog.close();
+    });
+  });
+  document.addEventListener("keydown", event => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest("input,textarea,[contenteditable],dialog")
+    )
+      return;
+    if (
+      (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) ||
+      (event.key === "/" && !event.metaKey && !event.ctrlKey)
+    ) {
+      event.preventDefault();
+      document.querySelector<HTMLElement>("#search-btn")?.click();
+    }
+  });
+</script>
+<style>
+  :global(html:has(#quick-search[open])) {
+    overflow: hidden;
+  }
+  dialog {
+    background: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    width: min(580px, 92vw);
+    margin: auto;
+    box-shadow: 0 12px 70px #0004;
+  }
+  dialog::backdrop {
+    background: #0b0c1a70;
+    backdrop-filter: blur(5px);
+  }
+  form,
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  form {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  input {
+    min-width: 0;
+    flex: 1;
+    outline: none;
+  }
+  form:focus-within {
+    border-color: var(--accent);
+  }
+  button {
+    padding: 5px;
+  }
+  .results {
+    max-height: 54svh;
+    overflow: auto;
+    padding: 7px 12px 16px;
+  }
+  h2,
+  p {
+    font-size: 14px;
+    letter-spacing: 0;
+    font-weight: 550;
+    padding: 12px;
+    color: var(--quiet);
+  }
+  a {
+    font-size: 15px;
+    font-weight: 530;
+    line-height: 1.35;
+    padding: 12px;
+    justify-content: space-between;
+  }
+  a:hover,
+  a:focus-visible {
+    background: var(--muted);
+    color: var(--accent);
+  }
+  .full {
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+  }
+</style>

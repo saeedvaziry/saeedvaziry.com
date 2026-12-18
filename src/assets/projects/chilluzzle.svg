@@ -1,21 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Chilluzzle placeholder screenshot">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--card)"/>
-      <stop offset="0.55" stop-color="var(--background)"/>
-      <stop offset="1" stop-color="var(--accent-soft)"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <g stroke="var(--accent)" opacity="0.12" stroke-width="2">
-      <line x1="880" y1="675" x2="1200" y2="355"/>
-      <line x1="960" y1="675" x2="1200" y2="435"/>
-      <line x1="1040" y1="675" x2="1200" y2="515"/>
-      <line x1="1120" y1="675" x2="1200" y2="595"/>
-    </g>
-  <g>
-    <text x="96" y="356" font-size="104" font-weight="700" fill="var(--foreground)">Chilluzzle</text>
-    <text x="98" y="418" font-size="30" fill="var(--accent)">CHILLUZZLE.COM</text>
-  </g>
-  <rect x="1.5" y="1.5" width="1197" height="672" fill="none" stroke="var(--border)" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+<path fill="#b29afb" d="M0 0h600v350H0z"/>
+<g stroke="#18171c" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(6 300 175)">
+<rect x="134" y="43" width="63" height="63" rx="5" fill="#18171c" stroke-width="6"/>
+<rect x="201" y="43" width="63" height="63" rx="5" fill="#fffdf2" stroke-width="6"/>
+
+<rect x="335" y="43" width="63" height="63" rx="5" fill="#18171c" stroke-width="6"/>
+<rect x="402" y="43" width="63" height="63" rx="5" fill="#18171c" stroke-width="6"/>
+<rect x="134" y="110" width="63" height="63" rx="5" fill="#18171c" stroke-width="6"/>
+<rect x="201" y="110" width="63" height="63" rx="5" fill="#fffdf2" stroke-width="6"/>
+<rect x="268" y="110" width="63" height="63" rx="5" fill="#fffdf2" stroke-width="6"/>
+<rect x="335" y="110" width="63" height="63" rx="5" fill="#fffdf2" stroke-width="6"/>
+
+<rect x="134" y="177" width="63" height="63" rx="5" fill="#cbfa73" stroke-width="6"/>
+<rect x="201" y="177" width="63" height="63" rx="5" fill="#cbfa73" stroke-width="6"/>
+<rect x="268" y="177" width="63" height="63" rx="5" fill="#fffdf2" stroke-width="6"/>
+
+<rect x="402" y="177" width="63" height="63" rx="5" fill="#ffd560" stroke-width="6"/>
+
+<rect x="201" y="244" width="63" height="63" rx="5" fill="#cbfa73" stroke-width="6"/>
+<rect x="268" y="244" width="63" height="63" rx="5" fill="#ffd560" stroke-width="6"/>
+<rect x="335" y="244" width="63" height="63" rx="5" fill="#ffd560" stroke-width="6"/>
+<rect x="402" y="244" width="63" height="63" rx="5" fill="#ffd560" stroke-width="6"/>
+</g>
+</g>
 </svg>

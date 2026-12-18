@@ -2,17 +2,15 @@
 import { SHARE_LINKS } from "@/constants";
 import LinkButton from "./LinkButton.astro";
 
-const URL = Astro.url;
+const URL = encodeURIComponent(
+  new globalThis.URL(Astro.url.pathname, Astro.site).href
+);
 ---
 
 <div
   class="flex flex-col flex-wrap items-center justify-center gap-2 sm:items-start"
 >
-  <span
-    class="text-xs font-medium text-foreground/60 uppercase"
-  >
-    Share this post on:
-  </span>
+  <span class="text-sm font-medium text-foreground/80"> Share this post </span>
   <div class="flex flex-wrap items-center gap-2">
     {
       SHARE_LINKS.map(social => (

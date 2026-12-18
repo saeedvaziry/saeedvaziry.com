@@ -1,36 +1,79 @@
 ---
-import { slugifyStr } from "@/utils/slugify";
 import type { CollectionEntry } from "astro:content";
 import { getPath } from "@/utils/getPath";
 import Datetime from "./Datetime.astro";
-
-export interface Props extends CollectionEntry<"blog"> {
-  variant?: "h2" | "h3";
-}
-
-const { variant = "h2", data, id, filePath } = Astro.props;
-
-const { title, description, pubDatetime, modDatetime, timezone } = data;
-
-const headerProps = {
-  style: { viewTransitionName: slugifyStr(title) },
-  class: "font-display text-lg font-medium decoration-dashed hover:underline",
-};
+import IconUpRight from "@/assets/icons/IconUpRight.svg";
+const { data, id, filePath } = Astro.props as CollectionEntry<"blog">;
+const { title, pubDatetime, modDatetime, timezone } = data;
 ---
 
-<li class="my-6">
-  <a
-    href={getPath(id, filePath)}
-    class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
-  >
-    {
-      variant === "h2" ? (
-        <h2 {...headerProps}>{title}</h2>
-      ) : (
-        <h3 {...headerProps}>{title}</h3>
-      )
-    }
+<li>
+  <a href={getPath(id, filePath)}>
+    <span>{title}</span>
+    <Datetime {pubDatetime} {modDatetime} {timezone} />
+    <IconUpRight width="24" height="24" aria-hidden="true" />
   </a>
-  <Datetime {pubDatetime} {modDatetime} {timezone} />
-  <p>{description}</p>
 </li>
+<style>
+  li {
+    border-bottom: 1px solid var(--border);
+  }
+  li:first-child {
+    border-top: 1px solid var(--border);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 40px;
+    padding-block: 28px;
+    align-items: center;
+  }
+  span {
+    font-size: var(--post-size, clamp(21px, 1.8vw, 26px));
+    line-height: 1.28;
+    font-weight: 530;
+    letter-spacing: -0.046em;
+    text-wrap: pretty;
+  }
+  a :global(time) {
+    font-size: 16px;
+    color: var(--quiet);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  svg {
+    transition: transform 0.2s;
+  }
+  a:hover svg {
+    transform: translate(3px, -3px);
+  }
+  @media (max-width: 900px) {
+    a {
+      gap: 20px;
+    }
+    a :global(time) {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 720px) {
+    a {
+      grid-template-columns: 1fr 24px;
+      gap: 7px 10px;
+      padding-block: 19px;
+    }
+    span {
+      grid-row: 2;
+      font-size: 19px;
+    }
+    a :global(time) {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 13px;
+    }
+    svg {
+      grid-row: 1/3;
+      grid-column: 2;
+    }
+  }
+</style>

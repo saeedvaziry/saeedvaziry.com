@@ -1,62 +1,53 @@
 ---
-import Hr from "./Hr.astro";
+import IconBurst from "@/assets/icons/IconBurst.svg";
 import Socials from "./Socials.astro";
-import IconRss from "@/assets/icons/IconRss.svg";
-import { CONTACT_LINK } from "@/constants";
-
-const currentYear = new Date().getFullYear();
-
-export interface Props {
-  noMarginTop?: boolean;
-  wide?: boolean;
-}
-
-// All pages share the landing width so navigation never reflows the chrome.
-const { noMarginTop = false, wide = true } = Astro.props;
-
-const links = [
-  { label: "Get in touch", href: CONTACT_LINK, external: false },
-  { label: "Archives", href: "/archives", external: false },
-  { label: "Tags", href: "/tags", external: false },
-  { label: "RSS", href: "/rss.xml", external: false, icon: IconRss },
-];
+import { SITE } from "@/config";
 ---
 
-<footer class:list={["w-full", { "mt-auto": !noMarginTop }]}>
-  <Hr noPadding wide={wide} />
-  <div
-    class:list={[
-      "flex flex-col items-center justify-between py-6 sm:flex-row-reverse sm:py-4",
-      wide ? "mx-auto max-w-6xl px-4" : "mx-auto max-w-3xl px-4",
-    ]}
+<footer class="wrap">
+  <a class="signature" href="/"
+    ><IconBurst width="27" height="27" aria-hidden="true" /> © {SITE.author}</a
   >
-    <Socials centered />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>Copyright &#169; {currentYear}</span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>All rights reserved.</span>
-    </div>
+  <div class="links">
+    {SITE.showArchives && <a href="/archives/">Archive</a>}
+    <a href="/tags/">Tags</a><a href="/rss.xml">RSS</a>
   </div>
-  <div
-    class:list={[
-      "flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pb-6 text-sm",
-      wide ? "mx-auto max-w-6xl px-4" : "mx-auto max-w-3xl px-4",
-    ]}
-  >
-    {
-      links.map(link => (
-        <a
-          href={link.href}
-          target={link.external ? "_blank" : undefined}
-          rel={link.external ? "noopener noreferrer" : undefined}
-          class="inline-flex items-center gap-1.5 text-foreground/75 hover:text-accent"
-        >
-          {link.icon && (
-            <link.icon width={16} height={16} class="stroke-current" />
-          )}
-          {link.label}
-        </a>
-      ))
-    }
-  </div>
+  <Socials labels />
 </footer>
+<style>
+  footer,
+  .signature,
+  .links {
+    display: flex;
+    align-items: center;
+  }
+  footer {
+    margin-top: auto;
+    justify-content: space-between;
+    font-size: 15px;
+    letter-spacing: -0.018em;
+    font-weight: 530;
+    gap: 20px;
+    padding-block: 38px;
+  }
+  .signature {
+    gap: 9px;
+  }
+  .signature svg {
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .links {
+    gap: 25px;
+  }
+  @media (max-width: 720px) {
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 19px;
+      padding-block: 28px;
+    }
+  }
+</style>

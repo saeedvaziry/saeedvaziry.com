@@ -1,22 +1,83 @@
 ---
+import IconUpRight from "@/assets/icons/IconUpRight.svg";
 import { CONTACT_LINK } from "@/constants";
 ---
 
-<section id="contact" class="mx-auto max-w-6xl px-4 py-16">
-  <div
-    class="border border-border bg-accent-soft px-6 py-12 text-center sm:px-12"
-  >
-    <h2 class="font-display text-3xl sm:text-4xl">
-      Let's build the tool your team is missing
-    </h2>
-    <p class="mx-auto mt-3 max-w-xl text-foreground/80">
-      Tell me what slows your team down and we will ship the fix together.
-    </p>
-    <a
-      href={CONTACT_LINK}
-      class="mt-8 inline-block bg-accent px-8 py-3 font-medium text-accent-foreground transition-colors hover:opacity-90"
+<section class="blue-panel" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="contact-heading">Have a project in mind?</h2>
+      <p>
+        I help teams build command-line tools, desktop apps and AI features. <a
+          href="/about/#services">How I work</a
+        >
+      </p>
+    </div>
+    <a class="address" href={CONTACT_LINK}
+      >{CONTACT_LINK.slice(7)}
+      <IconUpRight width="30" height="30" aria-hidden="true" /></a
     >
-      Get in touch
-    </a>
   </div>
 </section>
+<style>
+  section {
+    padding-block: clamp(64px, 6.6vw, 104px);
+  }
+  .wrap,
+  .address {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  p {
+    font-size: 18px;
+    line-height: 1.65;
+    max-width: 49ch;
+    margin-top: 21px;
+  }
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .address {
+    font-size: clamp(21px, 2.25vw, 35px);
+    letter-spacing: -0.05em;
+    font-weight: 540;
+    gap: 15px;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 5px;
+    flex-shrink: 0;
+  }
+  a:hover {
+    color: var(--hover);
+  }
+  @media (max-width: 1020px) {
+    .wrap {
+      gap: 22px;
+    }
+    p {
+      font-size: 16px;
+    }
+    .address {
+      gap: 7px;
+    }
+  }
+  @media (max-width: 720px) {
+    section {
+      padding: 45px 0;
+    }
+    .wrap {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    h2 {
+      font-size: 37px;
+    }
+    .address {
+      font-size: clamp(19px, 6vw, 27px);
+      gap: 12px;
+    }
+  }
+</style>

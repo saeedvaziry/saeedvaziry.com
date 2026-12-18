@@ -27,6 +27,13 @@ If you don’t want to read the post and jump to the Repo:
 
 When you push any commit to your main branch it will start testing, If it was successful then it will start to bump a new version and generate a tag for that commit. After that, you’ll see a tag on the tags page of Gitlab. To deploy that tag to your server, You just need to open the pipeline and start the deployment job!
 
+```mermaid responsive
+flowchart LR
+    accTitle: The release pipeline
+    accDescr: Pushing to main runs the tests. A successful release creates a tag. Deploying a tag requires a manual action.
+    main[Push to main] --> test[Run tests] -->|Pass| release[Create release tag] -->|Manual| deploy[Deploy]
+```
+
 If you feel confused, Don’t worry we’ll get back to this later in this post.
 
 ## Setup
@@ -134,11 +141,11 @@ And then put the following content into your `package.json` file
 
 If you push these changes you will see some pipelines like below:
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168793409/af3ecbae-190d-4b27-8f35-df07d78982f2.png align="center")
+![GitLab tags with the pipeline status next to the latest version](../../assets/writing/tutorials/gitlab1.png)
 
 And if it was successful:
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168801780/2e89b113-cb37-4378-8d4a-de3516ca0239.png align="center")
+![A successful pipeline with passing test and version jobs](../../assets/writing/tutorials/gitlab2.png)
 
 And you should be able to see the new version has been generated on the tags page.
 
@@ -150,7 +157,7 @@ I assume that you have your production server ready and you already set it up an
 
 The plan is to create a new pipeline for the deployment and make it manual and only available on the tags! So you can deploy any tags (versions) manually by pressing a button.
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168814005/92b94762-56af-4461-9513-69e8c8b9b51a.png align="center")
+![The manual deploy job and its play button](../../assets/writing/tutorials/gitlab3.png)
 
 First, SSH to your server and create a new user or use the current user for the deployments.
 
@@ -177,7 +184,7 @@ PROD_SERVER_USER -> Your server's user
 
 Make sure all of them are unprotected and not masked so the pipeline can have access to them when running on the Tags.
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168823821/90a88781-1b3f-4121-9d0c-9d3a07a6c383.png align="center")
+![GitLab CI/CD variables for the release token and production server](../../assets/writing/tutorials/gitlab4.png)
 
 Install [Laravel Envoy](https://laravel.com/docs/9.x/envoy) and configure it according to my [sample configuration](https://gitlab.com/saeedvaziry/laravel-auto-deploy/-/blob/main/Envoy.blade.php)
 
@@ -226,7 +233,7 @@ If you don’t use Laravel Envoy then just replace the `script` section with you
 
 This configuration will generate a new pipeline that is available only in tags and it is manual like the screenshot below:
 
-![](https://cdn.hashnode.com/res/hashnode/image/upload/v1705168833035/03ce2788-aa21-4db7-8b6c-2d90e3a6c5ec.png align="center")
+![The tag pipeline that opens the manual deployment job](../../assets/writing/tutorials/gitlab1.png)
 
 When you want to deploy any tag, Just open the pipeline and press the `Play` button.
 

@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import remarkToc from "remark-toc";
 import remarkCollapse from "remark-collapse";
+import articleBlocks from "./src/utils/articleBlocks";
 import { SITE } from "./src/config";
 
 // https://astro.build/config
@@ -15,11 +16,12 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]],
+    gfm: true,
+    rehypePlugins: [articleBlocks],
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid"] },
     shikiConfig: {
-      // For more themes, visit https://shiki.style/themes
-      // Warm, editorial themes that sit well on the site palette.
-      themes: { light: "vitesse-light", dark: "vitesse-dark" },
-      wrap: true,
+      themes: { light: "github-light", dark: "github-dark" },
+      wrap: false,
     },
   },
   vite: {

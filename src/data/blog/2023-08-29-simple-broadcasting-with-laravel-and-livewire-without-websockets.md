@@ -15,17 +15,17 @@ Sometimes you have a small application and from cost and effort perspective you 
 
 Here I am gonna show you how you can do it in an efficient way with using Laravel and Livewire.
 
-# **The Idea**
+## The Idea
 
 The idea is to create an event when when dispatching, store it in the cache and pull the cache every 5 seconds via Livewire and dispatch the event to the other components of Livewire in the FrontEnd.
 
 Lets do it! 🚀
 
-# **Requirements**
+## Requirements
 
 You need to have a Laravel app with Livewire installed and using a cache driver other than `array` or `null` . For example `redis` or `database` or even `file` .
 
-# **Create the Event**
+## Create the Event
 
 So lets create the event in our Laravel application.
 
@@ -52,7 +52,7 @@ This event accepts a `userId`, `type` and `data`. The `type` will be the event t
 
 The `userId` will define that who should receive the broadcast!
 
-# **Create the Listener**
+## Create the Listener
 
 To handle the event we need a listener. This listener will be in charge of storing the event in the cache driver.
 
@@ -84,7 +84,7 @@ This will create a cache record with the type and data of the broadcast event.
 
 The cache key will look like this `broadcast_1` or `broadcast_2` and etc.
 
-# **Register the Event**
+## Register the Event
 
 Now you need to register the event and its listener in the `EventServiceProvider` :
 
@@ -113,7 +113,7 @@ class EventServiceProvider extends ServiceProvider
 }
 ```
 
-# **The event usage**
+## The event usage
 
 We want to send a broadcast message to a user.
 
@@ -126,7 +126,7 @@ event(new Broadcast($user->id, 'message-received', [
 
 Now lets go to the Livewire part.
 
-# **Livewire Component**
+## Livewire Component
 
 Use the bellow command to create a Livewire component.
 
@@ -134,7 +134,7 @@ Use the bellow command to create a Livewire component.
 php artisan make:livewire Broadcast
 ```
 
-## **Component**
+### Component
 
 Go to your newly generated `App\Livewire\Broadcast` component and use the following code there.
 
@@ -166,7 +166,7 @@ class Broadcast extends Component
 
 So every time that this component is being rendered we will get the cache key of that specific user and if there was any events stored there, We will `emit` it to the other Livewire components.
 
-## **Blade View**
+### Blade View
 
 Now we need to update the blade file of the component
 
@@ -176,7 +176,7 @@ Now we need to update the blade file of the component
 
 This will fetch the broadcasts every 5 seconds. Feel free to modify it.
 
-## **Inject to your main layout**
+### Inject to your main layout
 
 Now you need to inject the broadcast component into your main layout or where ever you need to use it.
 
@@ -184,7 +184,7 @@ Now you need to inject the broadcast component into your main layout or where ev
 <livewire:broadcast />
 ```
 
-# **Use the Broadcast**
+## Use the Broadcast
 
 So now that everything is ready we need to listen to `broadcast` any Livewire components that we need.
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+<path fill="#b9a2ff" d="M0 0h600v350H0z"/>
+<g transform="translate(331 147) skewY(-12)" stroke="#17181a" stroke-width="3">
+<g transform="translate(0,0)" fill="#e0d9fc">
+<rect x="-116" y="-81" width="232" height="162" rx="13"/>
+<path d="M-116-49h232"/>
+<circle fill="#17181a" cx="-96" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-82" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-68" cy="-65" r="3"/>
+</g>
+<g transform="translate(-16,11)" fill="#e0d9fc">
+<rect x="-116" y="-81" width="232" height="162" rx="13"/>
+<path d="M-116-49h232"/>
+<circle fill="#17181a" cx="-96" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-82" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-68" cy="-65" r="3"/>
+</g>
+<g transform="translate(-32,22)" fill="#e0d9fc">
+<rect x="-116" y="-81" width="232" height="162" rx="13"/>
+<path d="M-116-49h232"/>
+<circle fill="#17181a" cx="-96" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-82" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-68" cy="-65" r="3"/>
+</g>
+<g transform="translate(-48,33)" fill="#e0d9fc">
+<rect x="-116" y="-81" width="232" height="162" rx="13"/>
+<path d="M-116-49h232"/>
+<circle fill="#17181a" cx="-96" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-82" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-68" cy="-65" r="3"/>
+</g>
+<g transform="translate(-64,44)" fill="#e0d9fc">
+<rect x="-116" y="-81" width="232" height="162" rx="13"/>
+<path d="M-116-49h232"/>
+<circle fill="#17181a" cx="-96" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-82" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-68" cy="-65" r="3"/>
+</g>
+<g transform="translate(-80,55)" fill="#17181a">
+<rect x="-116" y="-81" width="232" height="162" rx="13"/>
+<path d="M-116-49h232"/>
+<circle fill="#17181a" cx="-96" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-82" cy="-65" r="3"/>
+<circle fill="#17181a" cx="-68" cy="-65" r="3"/>
+</g>
+<g transform="translate(-80 55)" fill="none" stroke="#dacaff">
+<path d="m-47-10 33 31-33 31m39-62 33 31-33 31" stroke-width="13"/>
+<path d="M-116-49h232M-100-65h5m8 0h5m8 0h5" stroke-width="5"/>
+</g>
+</g>
+</svg>

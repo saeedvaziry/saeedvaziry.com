@@ -1,0 +1,291 @@
+---
+import type { Project } from "@/data/projects";
+import IconUpRight from "@/assets/icons/IconUpRight.svg";
+interface Props {
+  projects: Project[];
+  compact?: boolean;
+}
+const { projects, compact = false } = Astro.props;
+const images = import.meta.glob<string>("/src/assets/projects/*.svg", {
+  query: "?url",
+  eager: true,
+  import: "default",
+});
+function artwork(id: string) {
+  const file = images[`/src/assets/projects/${id}.svg`];
+  if (!file) throw new Error(`Missing Offset illustration for ${id}`);
+  return file;
+}
+const Heading = compact ? "h2" : "h3";
+---
+
+<ul class:list={["project-list", { compact }]} role="list">
+  {
+    projects.map(project => (
+      <li class="project" data-group={project.group} data-repo={project.repo}>
+        <div class="art">
+          <img
+            src={artwork(project.image)}
+            alt=""
+            width="600"
+            height="350"
+            loading="lazy"
+          />
+        </div>
+        <Heading class="name">
+          <a
+            class="project-link"
+            href={project.url}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {project.name}
+          </a>
+          {compact && project.isNew && <small>New</small>}
+        </Heading>
+        <p>{project.tagline}</p>
+        {compact && project.repo && project.stars !== null && (
+          <a
+            class="stars"
+            href={`https://github.com/${project.repo}`}
+            aria-label={`${project.name} on GitHub, ${project.stars} stars`}
+            title={`View ${project.repo} on GitHub`}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="m12 2 3.03 6.27 6.97.98-5.06 4.86L18.13 21 12 17.73 5.87 21l1.19-6.89L2 9.25l6.97-.98Z" />
+            </svg>
+            {project.stars.toLocaleString("en-US")}
+          </a>
+        )}
+        <IconUpRight class="arrow" aria-hidden="true" />
+      </li>
+    ))
+  }
+</ul>
+<style>
+  .project-list {
+    --thumb: clamp(135px, 13.4vw, 192px);
+    --pad: clamp(16px, 1.52vw, 22px);
+    border-top: 1px solid var(--border);
+  }
+  .project {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--thumb) 28% minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(24px, 3.15vw, 46px);
+    padding-block: var(--pad);
+    border-bottom: 1px solid var(--border);
+  }
+  .name small {
+    font-size: 12px;
+    letter-spacing: 0;
+    font-weight: 550;
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: middle;
+    color: var(--accent);
+  }
+  .project-link:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .project-link:focus-visible {
+    outline: none;
+  }
+  .project-link:focus-visible:after {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .art {
+    overflow: hidden;
+    aspect-ratio: 12/7;
+  }
+  .art img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s cubic-bezier(0.19, 0.62, 0.25, 1);
+  }
+  .name {
+    font-size: clamp(30px, 2.85vw, 41px);
+    letter-spacing: -0.055em;
+    font-weight: 625;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  p {
+    font-size: clamp(17px, 1.4vw, 20px);
+    line-height: 1.34;
+    letter-spacing: -0.03em;
+    color: var(--secondary);
+  }
+  .arrow {
+    width: clamp(27px, 2.42vw, 35px);
+    height: auto;
+    transition:
+      transform 0.24s,
+      color 0.18s;
+    pointer-events: none;
+  }
+  .project:has(.project-link:is(:hover, :focus-visible)) .art img {
+    transform: scale(1.06);
+  }
+  .project-link:is(:hover, :focus-visible),
+  .stars:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+  .project:has(.project-link:is(:hover, :focus-visible)) .arrow {
+    transform: translate(3px, -3px);
+    color: var(--accent);
+  }
+  .compact {
+    --thumb: clamp(74px, 6.6vw, 92px);
+    --pad: 12px;
+  }
+  .compact .project {
+    grid-template-columns: var(--thumb) 27% minmax(0, 1fr) 82px 26px;
+    column-gap: clamp(16px, 2.35vw, 36px);
+  }
+  .compact .name {
+    font-size: clamp(21px, 1.78vw, 27px);
+    letter-spacing: -0.04em;
+  }
+  .compact p {
+    font-size: clamp(15px, 1.23vw, 17px);
+  }
+  .compact .arrow {
+    width: 24px;
+    grid-column: 5;
+  }
+  .stars {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: 7px;
+    line-height: 1;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+    padding-block: 12px;
+  }
+  @media (min-width: 851px) and (max-height: 820px) {
+    .project-list:not(.compact) {
+      --thumb: clamp(132px, 20svh, 164px);
+      --pad: clamp(13px, 2.2svh, 18px);
+    }
+  }
+  @media (max-width: 850px) {
+    .project-list:not(.compact) {
+      --thumb: clamp(85px, 27vw, 154px);
+      --pad: clamp(16px, 3.8vw, 22px);
+    }
+    .project {
+      grid-template-columns: var(--thumb) minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      gap: 4px clamp(14px, 4.2vw, 30px);
+    }
+    .art {
+      grid-column: 1;
+      grid-row: 1/3;
+    }
+    .name {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+      font-size: clamp(21px, 5.75vw, 32px);
+      letter-spacing: -0.047em;
+    }
+    p {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+      font-size: clamp(14px, 3.65vw, 17px);
+      letter-spacing: -0.023em;
+      line-height: 1.32;
+    }
+    .arrow {
+      grid-column: 3;
+      grid-row: 1/3;
+      width: clamp(21px, 5.8vw, 28px);
+    }
+    .compact .project {
+      grid-template-columns: var(--thumb) minmax(0, 1fr) auto 22px;
+      column-gap: 16px;
+    }
+    .compact .arrow {
+      grid-column: 4;
+      width: 21px;
+    }
+    .stars {
+      grid-row: 1/3;
+      grid-column: 3;
+    }
+  }
+  @media (max-width: 560px) {
+    .compact {
+      --thumb: clamp(58px, 17vw, 80px);
+      --pad: 14px;
+    }
+    .compact .project {
+      grid-template-columns: var(--thumb) minmax(0, 1fr) auto;
+      column-gap: 12px;
+    }
+    .compact .name {
+      font-size: 18px;
+    }
+    .compact p {
+      font-size: 13px;
+      grid-column: 2/4;
+      padding-right: 15px;
+    }
+    .compact .arrow {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+      width: 18px;
+      align-self: end;
+    }
+    .compact .project:has(.stars) .arrow {
+      display: none;
+    }
+    .stars {
+      grid-row: 1;
+      align-self: end;
+      padding-block: 3px;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .stars svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+  @media (max-width: 365px) {
+    .project {
+      column-gap: 11px;
+    }
+    .name {
+      font-size: 20px;
+    }
+    p {
+      font-size: 13px;
+    }
+    .compact .name {
+      font-size: 17px;
+    }
+  }
+</style>

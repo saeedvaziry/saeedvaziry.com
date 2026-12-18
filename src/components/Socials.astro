@@ -1,25 +1,58 @@
 ---
 import { SOCIALS } from "@/constants";
-import LinkButton from "./LinkButton.astro";
-
-export interface Props {
-  centered?: boolean;
+import IconUpRight from "@/assets/icons/IconUpRight.svg";
+interface Props {
+  labels?: boolean;
 }
-
-const { centered = false } = Astro.props;
+const { labels = false } = Astro.props;
 ---
 
-<div class:list={["flex-wrap justify-center gap-1", { flex: centered }]}>
+<div class="socials">
   {
-    SOCIALS.map(social => (
-      <LinkButton
-        href={social.href}
-        class="p-2 hover:rotate-6 sm:p-1"
-        title={social.linkTitle}
+    SOCIALS.filter(s => s.name !== "Mail").map(s => (
+      <a
+        href={s.href}
+        rel="noopener noreferrer"
+        target="_blank"
+        aria-label={s.name}
       >
-        <social.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
-        <span class="sr-only">{social.linkTitle}</span>
-      </LinkButton>
+        {labels ? (
+          <>
+            {s.name} <IconUpRight width="14" height="14" aria-hidden="true" />
+          </>
+        ) : (
+          <s.icon class="size-6" aria-hidden="true" />
+        )}
+      </a>
     ))
   }
 </div>
+<style>
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+  }
+  a {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 7px 0;
+  }
+  a:hover {
+    color: var(--hover, var(--accent));
+  }
+  @media (max-width: 720px) {
+    .socials {
+      gap: 16px;
+    }
+    a svg {
+      width: 21px;
+      height: 21px;
+    }
+    a:has(svg[width="14"]) svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+</style>

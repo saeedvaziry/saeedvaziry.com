@@ -3,6 +3,9 @@ author: Saeed Vaziry
 pubDatetime: 2026-08-29T10:19:00Z
 title: Rewriting Muxy in Rust
 slug: rewriting-muxy-in-rust
+cover:
+  art: muxy-rust
+  alt: An exploded view of Muxy’s interface, internal layers and a blue gear.
 featured: true
 draft: false
 tags:

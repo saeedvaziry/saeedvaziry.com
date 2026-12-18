@@ -1,0 +1,200 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectList from "@/components/ProjectList.astro";
+import CTA from "@/components/home/CTA.astro";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import { PROJECTS, PROJECT_GROUP_META, ACTIVITY_AS_OF } from "@/data/projects";
+import { SITE } from "@/config";
+
+const asOf = new Date(ACTIVITY_AS_OF).toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const description =
+  "My open-source tools, commercial projects and experiments.";
+---
+
+<Layout title={`Work | ${SITE.title}`} description={description}>
+  <Header />
+  <main id="main-content">
+    <section class="wrap page-section">
+      <h1 class="page-title">Work</h1>
+      <p class="page-desc">{description}</p>
+      <div class="toolbar">
+        <div role="group" aria-label="Project category" class="filters">
+          <button data-filter="all" aria-pressed="true"
+            >All {PROJECTS.length}</button
+          >
+          {
+            Object.entries(PROJECT_GROUP_META).map(([group, label]) => (
+              <button data-filter={group} aria-pressed="false">
+                {label}
+              </button>
+            ))
+          }
+        </div>
+        <label
+          ><IconSearch width="19" height="19" aria-hidden="true" /><input
+            type="search"
+            aria-label="Filter projects"
+            placeholder="Filter projects"
+          /></label
+        >
+      </div>
+      <div class="meta">
+        <span role="status">{PROJECTS.length} projects</span><span
+          >Recent work first · <time datetime={ACTIVITY_AS_OF}>{asOf}</time
+          ></span
+        >
+      </div>
+      <ProjectList projects={PROJECTS} compact />
+      <div hidden class="empty">
+        No matching projects. <button>Clear filters</button>
+      </div>
+    </section>
+    <CTA />
+  </main>
+  <Footer />
+</Layout>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const toolbar = document.querySelector(".toolbar");
+    if (!toolbar) return;
+    const input = toolbar.querySelector("input")!;
+    const buttons = toolbar.querySelectorAll("button");
+    const rows = document.querySelectorAll<HTMLElement>(
+      ".project-list [data-group]"
+    );
+    const count = document.querySelector<HTMLElement>(".meta [role=status]")!;
+    const empty = document.querySelector<HTMLElement>(".empty")!;
+    let active = "all";
+    function filter() {
+      const term = input.value.trim().toLowerCase();
+      let matches = 0;
+      for (const row of rows) {
+        const inGroup =
+          active === "all" ||
+          (active === "public"
+            ? !!row.dataset.repo
+            : row.dataset.group === active);
+        const text = [
+          row.querySelector(".project-link")?.textContent,
+          row.querySelector("p")?.textContent,
+          row.dataset.repo,
+        ].join(" ");
+        row.hidden = !inGroup || !text.toLowerCase().includes(term);
+        if (!row.hidden) matches++;
+      }
+      count.textContent = matches === 1 ? "1 project" : matches + " projects";
+      empty.hidden = matches !== 0;
+    }
+    buttons.forEach(button =>
+      button.addEventListener("click", () => {
+        active = button.dataset.filter!;
+        buttons.forEach(b =>
+          b.setAttribute("aria-pressed", String(b === button))
+        );
+        filter();
+      })
+    );
+    input.addEventListener("input", filter);
+    empty.querySelector("button")?.addEventListener("click", () => {
+      input.value = "";
+      buttons[0].click();
+      input.focus();
+    });
+    filter();
+  });
+</script>
+<style>
+  .toolbar,
+  .filters,
+  .meta,
+  label {
+    display: flex;
+    align-items: center;
+  }
+  .toolbar,
+  .meta {
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .toolbar {
+    margin: 36px 0 28px;
+    flex-wrap: wrap;
+  }
+  .filters {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .filters button {
+    font-size: 14px;
+    font-weight: 510;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+  }
+  .filters button:hover {
+    border-color: var(--accent);
+  }
+  .filters [aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--accent);
+  }
+  label {
+    gap: 9px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  label:focus-within {
+    border-color: var(--accent);
+  }
+  input {
+    padding: 10px 0;
+    outline: none;
+    min-width: 0;
+    width: 180px;
+  }
+  .meta {
+    color: var(--quiet);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .empty {
+    padding: 50px 0;
+    text-align: center;
+  }
+  .empty button {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  @media (max-width: 960px) {
+    .toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    input {
+      width: 100%;
+    }
+  }
+  @media (max-width: 720px) {
+    .toolbar {
+      margin: 24px 0;
+    }
+    .filters {
+      gap: 7px;
+    }
+    .filters button {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .meta {
+      font-size: 12px;
+    }
+  }
+</style>
