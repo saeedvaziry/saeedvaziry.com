@@ -4,7 +4,7 @@ pubDatetime: 2026-12-18T10:00:00Z
 title: Trying Rune for Muxy's Desktop App
 slug: trying-rune-for-muxys-desktop-app
 featured: true
-draft: true
+draft: false
 tags:
   - muxy
   - rust
