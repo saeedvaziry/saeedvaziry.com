@@ -1,6 +1,6 @@
 ---
 author: Saeed Vaziry
-pubDatetime: 2026-12-18T10:00:00Z
+pubDatetime: 2026-12-17T22:00:00Z
 title: Trying Rune for Muxy's Desktop App
 slug: trying-rune-for-muxys-desktop-app
 featured: true
