@@ -51,6 +51,13 @@ const catalog: ProjectEntry[] = [
     url: "https://freeipapi.com",
   },
   {
+    image: "vtt",
+    name: "VTT",
+    tagline: "Local voice-to-text for macOS",
+    group: "public",
+    repo: "saeedvaziry/vtt",
+  },
+  {
     image: "swiftvm",
     name: "SwiftVM",
     tagline: "Virtual machines for macOS",

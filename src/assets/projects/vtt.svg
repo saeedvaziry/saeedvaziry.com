@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <path fill="#ffd560" d="M0 0h600v350H0z"/>
+  <defs>
+    <path id="bubble" d="M201 54h166a68 68 0 0 1 68 68v64a68 68 0 0 1-68 68h-82l-79 48 10-48h-15a68 68 0 0 1-68-68v-64a68 68 0 0 1 68-68Z"/>
+    <path id="cursor" d="M-40-72q28 0 40 14 12-14 40-14v22q-24 0-28 10v80q4 10 28 10v22q-28 0-40-14-12 14-40 14V50q24 0 28-10v-80q-4-10-28-10Z"/>
+  </defs>
+  <g stroke="#18171c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#18171c">
+    <g transform="rotate(-8 300 175)">
+      <use href="#bubble" x="14" y="15"/>
+      <use href="#bubble" fill="#fffdf2"/>
+      <path d="M210 144v20m37-50v80m37-107v134m37-96v58m37-39v20" stroke-width="24"/>
+    </g>
+    <path d="M135 69l-26-29m6 60-38-9m94-40-5-26" stroke-width="10"/>
+    <g transform="translate(423 218) rotate(11)">
+      <use href="#cursor" x="8" y="7"/>
+      <use href="#cursor" fill="#b29afb"/>
+    </g>
+  </g>
+</svg>
